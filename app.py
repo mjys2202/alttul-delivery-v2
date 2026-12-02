@@ -20,7 +20,13 @@ if mode=='AI 주문 분석':
             with st.spinner('주문 정보를 분석 중입니다…'):
                 st.session_state.ai=analyze(files,st.secrets['GEMINI_API_KEY'],st.secrets.get('GEMINI_MODEL','gemini-2.5-flash'))
                 st.session_state.rev=st.session_state.get('rev',0)+1
-        except Exception as e: st.error('분석 실패: API 키, 모델, 사용 한도 및 이미지 크기를 확인하세요. ('+type(e).__name__+')')
+        except Exception as e:
+    st.error("AI 분석 실패")
+    st.write("오류 유형:", type(e).__name__)
+    st.write("상태 코드:", getattr(e, "code", "확인 불가"))
+    st.write("오류 상태:", getattr(e, "status", "확인 불가"))
+    if e.__cause__:
+        st.write("내부 오류 유형:", type(e.__cause__).__name__)
     if st.button('AI 결과 초기화'):
         st.session_state.pop('ai',None); st.session_state.rev=st.session_state.get('rev',0)+1; st.rerun()
     data=st.session_state.get('ai',{})
