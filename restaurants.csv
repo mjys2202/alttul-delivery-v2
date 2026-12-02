@@ -1,0 +1,5 @@
+﻿restaurant,delivery_type,min_order,nonmember_fee,member_fee
+BBQ 원주흥업점,한집배달,18000,5100,1000
+BBQ 원주흥업점,알뜰배달,18000,4100,0
+BBQ 원주흥업점,가게배달,18000,3600,3600
+BBQ 원주흥업점,픽업,,0,0
